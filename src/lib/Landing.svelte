@@ -131,6 +131,7 @@
 	<div class="wrap bar">
 		<span>© 2026 wheatBread1306</span>
 		<nav>
+			<a href="https://wheatbread.dev/" rel="external">wheatbread.dev</a>
 			<a href={repo} rel="external">GitHub</a>
 			<a href={`${repo}/blob/main/LICENSE`} rel="external">MIT License</a>
 		</nav>
@@ -388,6 +389,11 @@
 		color: var(--muted);
 		font-size: 0.9rem;
 		padding-block: 1rem;
+	}
+
+	footer .bar,
+	footer nav {
+		flex-wrap: wrap;
 	}
 
 	@media (max-width: 860px) {
