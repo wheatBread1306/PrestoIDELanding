@@ -57,12 +57,21 @@ a {
 
 h2 {
 	line-height: 1.3;
+}
+
+/* 見出しとリード文を、語の途中で改行しない */
+.phrase {
+	word-break: keep-all;
+	overflow-wrap: break-word;
 	text-wrap: balance;
-	word-break: auto-phrase;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
+}
+
+.nowrap {
+	white-space: nowrap;
 }

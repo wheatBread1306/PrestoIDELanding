@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import icon from './assets/favicon.svg';
-	import { content, type Lang } from './content';
+	import { content, unbroken, type Lang } from './content';
 	import FeatureSection from './FeatureSection.svelte';
 	import Screenshot from './Screenshot.svelte';
 
@@ -55,8 +55,10 @@
 
 <main id="main" tabindex="-1">
 	<div class="wrap hero">
-		<h1>{t.hero.title}</h1>
-		<p class="lead">{t.hero.body}</p>
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+		<h1 class="phrase">{@html unbroken(t.hero.title)}</h1>
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+		<p class="lead phrase">{@html unbroken(t.hero.body)}</p>
 		<div class="actions">
 			<a class="button" href={release} rel="external">{t.hero.download}</a>
 			<a class="button ghost" href={repo} rel="external">{t.hero.source}</a>
@@ -84,8 +86,10 @@
 
 	<section class="wrap block two">
 		<div>
-			<h2>{t.cli.title}</h2>
-			<p class="muted">{t.cli.body}</p>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+			<h2 class="phrase">{@html t.cli.title}</h2>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+			<p class="muted phrase">{@html t.cli.body}</p>
 			<dl class="commands">
 				{#each t.cli.lines as [command, comment] (command)}
 					<div>
@@ -96,7 +100,7 @@
 			</dl>
 		</div>
 		<div>
-			<h2>{t.keys.title}</h2>
+			<h2 class="phrase">{t.keys.title}</h2>
 			<table>
 				<tbody>
 					{#each t.keys.items as [key, action] (key)}
@@ -111,7 +115,7 @@
 	</section>
 
 	<section id="install" class="wrap block install">
-		<h2>{t.install.title}</h2>
+		<h2 class="phrase">{t.install.title}</h2>
 		<ol>
 			{#each t.install.steps as step (step)}
 				<li>{step}</li>
@@ -215,8 +219,6 @@
 		font-size: clamp(2.2rem, 6vw, 4.25rem);
 		letter-spacing: -0.02em;
 		line-height: 1.15;
-		text-wrap: balance;
-		word-break: auto-phrase;
 	}
 
 	.lead {

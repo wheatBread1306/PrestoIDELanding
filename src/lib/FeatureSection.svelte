@@ -25,8 +25,10 @@
 <section id={feature.id} class="feature" aria-labelledby="{feature.id}-title">
 	<div class="intro">
 		<div>
-			<h2 id="{feature.id}-title">{feature.title}</h2>
-			<p>{feature.body}</p>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+			<h2 class="phrase" id="{feature.id}-title">{@html feature.title}</h2>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
+			<p class="phrase">{@html feature.body}</p>
 		</div>
 		<ul>
 			{#each feature.points as point (point)}

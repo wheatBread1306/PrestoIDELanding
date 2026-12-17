@@ -1,5 +1,8 @@
 export type Lang = 'en' | 'ja';
 
+// 日本語の見出しとリード文 (class="phrase" の要素) は、文節の切れ目に <wbr> を入れ、
+// 英数字と助詞の間を &nbsp; にする。これらは HTML として挿入するので、固定の文言だけを入れる
+
 export type ShotFile =
 	| 'hero'
 	| 'completion'
@@ -150,8 +153,8 @@ const ja: Content = {
 		'Win32 を直接叩いて作った、軽くて速い Windows 用の IDE。C/C++ は設定なしで動き、ほかの言語はプラグインで追加できます。',
 	nav: { features: '機能', install: 'インストール', download: 'ダウンロード' },
 	hero: {
-		title: '軽くて速い C/C++ の IDE',
-		body: 'Win32 を直接叩いて作った Windows 用の IDE です。本体は JVM もブラウザエンジンも使っていません。C/C++ は設定なしでビルドでき、ほかの言語はプラグインで追加できます。',
+		title: '軽くて<wbr>速い C/C++&nbsp;の IDE',
+		body: 'Win32&nbsp;を<wbr>直接叩いて<wbr>作った Windows&nbsp;用の IDE&nbsp;です。<wbr>本体は JVM&nbsp;も<wbr>ブラウザエンジンも<wbr>使っていません。<wbr>C/C++&nbsp;は<wbr>設定なしで<wbr>ビルドでき、<wbr>ほかの<wbr>言語は<wbr>プラグインで<wbr>追加できます。',
 		download: 'Windows 版をダウンロード',
 		source: 'ソースを見る',
 		note: 'Windows 10 / 11 · MIT License · MSVC が必要',
@@ -165,8 +168,8 @@ const ja: Content = {
 	features: [
 		{
 			id: 'editing',
-			title: 'C++ の編集',
-			body: 'エディタは Scintilla、解析は clangd です。どちらも最初から入っています。',
+			title: 'C++&nbsp;の<wbr>編集',
+			body: 'エディタは<wbr> Scintilla、<wbr>解析は<wbr> clangd&nbsp;です。<wbr>どちらも<wbr>最初から<wbr>入っています。',
 			points: [
 				'補完、定義へ移動、参照の検索、名前の変更',
 				'clang-tidy の診断と、Alt+Enter の修正候補',
@@ -179,8 +182,8 @@ const ja: Content = {
 		},
 		{
 			id: 'debug',
-			title: 'アセンブリとデバッガ',
-			body: 'Release ビルドのアセンブリをソースの横に出せます。対応する行は同じ色になります。',
+			title: 'アセンブリと<wbr>デバッガ',
+			body: 'Release ビルドの<wbr>アセンブリを<wbr>ソースの<wbr>横に<wbr>出せます。<wbr>対応する<wbr>行は<wbr>同じ<wbr>色に<wbr>なります。',
 			points: [
 				'Alt+2 で Release のアセンブリを横に表示',
 				'CodeLLDB でブレークポイント、ステップ実行、変数、レジスタ',
@@ -193,8 +196,8 @@ const ja: Content = {
 		},
 		{
 			id: 'agents',
-			title: 'エージェント作業場',
-			body: 'タスクごとに git worktree とターミナルを分けて、並行して動かせます。',
+			title: 'エージェント<wbr>作業場',
+			body: 'タスクごとに<wbr> git worktree&nbsp;と<wbr>ターミナルを<wbr>分けて、<wbr>並行して<wbr>動かせます。',
 			points: [
 				'入力待ちのタスクにはバッジが付く',
 				'差分を確認してから --no-ff で取り込む',
@@ -207,8 +210,8 @@ const ja: Content = {
 		},
 		{
 			id: 'workspace',
-			title: 'ほかの言語',
-			body: 'CMake のターゲットも、プラグインが見つけたターゲットも、同じ一覧から実行します。',
+			title: 'ほかの<wbr>言語',
+			body: 'CMake&nbsp;の<wbr>ターゲットも、<wbr>プラグインが<wbr>見つけた<wbr>ターゲットも、<wbr>同じ<wbr>一覧から<wbr>実行します。',
 			points: [
 				'JavaScript / TypeScript と Python のプラグインを同梱',
 				'画面分割、内蔵ターミナル、Git の履歴',
@@ -222,8 +225,8 @@ const ja: Content = {
 		}
 	],
 	cli: {
-		title: 'コマンドライン版 probe',
-		body: 'ちょっと確認したいときや、AI エージェントに使わせるときのコマンドです。',
+		title: 'コマンドライン版<wbr> probe',
+		body: 'ちょっと<wbr>確認したい<wbr>ときや、<wbr>AI エージェントに<wbr>使わせる<wbr>ときの<wbr>コマンドです。',
 		lines: [
 			['probe errors <folder>', 'エラーと警告だけを簡潔に表示'],
 			['probe build  <folder> [target]', 'プロジェクトやターゲットをビルド'],
@@ -262,3 +265,7 @@ const ja: Content = {
 };
 
 export const content: Record<Lang, Content> = { en, ja };
+
+// Firefox は "C/" の後ろで改行するので、まとめて改行しない指定にする (固定の文言にだけ使う)
+export const unbroken = (text: string) =>
+	text.replaceAll('C/C++', '<span class="nowrap">C/C++</span>');
