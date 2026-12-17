@@ -196,7 +196,7 @@ const ja: Content = {
 		},
 		{
 			id: 'agents',
-			title: 'エージェント<wbr>作業場',
+			title: 'エージェント<wbr>ワークスペース',
 			body: 'タスクごとに<wbr> git worktree&nbsp;と<wbr>ターミナルを<wbr>分けて、<wbr>並行して<wbr>動かせます。',
 			points: [
 				'入力待ちのタスクにはバッジが付く',
