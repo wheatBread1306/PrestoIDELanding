@@ -1,54 +1,50 @@
-# sv
+# PrestoIDE Landing Page
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The website for [PrestoIDE](https://github.com/wheatBread1306/PrestoIDE), a small, fast Windows IDE built directly on Win32.
 
-## Creating a project
+Live at <https://prestoide.wheatbread.dev> (English) and <https://prestoide.wheatbread.dev/ja/> (Japanese).
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Stack
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- SvelteKit (Svelte 5, TypeScript), fully prerendered with `adapter-static`
+- Cloudflare Workers static assets
+- npm, Node.js 24
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.10.1 create --template minimal --types ts --add prettier eslint sveltekit-adapter="adapter:static" --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
+## Development
 
 ```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+| Command              | Description                           |
+| -------------------- | ------------------------------------- |
+| `npm run build`      | Build the site into `build/`          |
+| `npm run check`      | Type-check the project                |
+| `npm run lint`       | Run Prettier and ESLint               |
+| `npm run format`     | Format with Prettier                  |
+| `npm run preview:cf` | Build and serve locally with Wrangler |
+| `npm run deploy`     | Build and deploy from your machine    |
 
-To create a production version of your app:
+Pushing to `main` builds and deploys the site through Cloudflare Workers Builds.
+
+## Editing the text
+
+All copy for both languages is in [`src/lib/content.ts`](src/lib/content.ts).
+
+Japanese headings and lead paragraphs only wrap between phrases. When you change one, keep `<wbr>` at each phrase boundary and `&nbsp;` between a Latin word and the particle that follows it. These strings are inserted as HTML, so never put external input in them.
+
+## Screenshots
+
+The screenshot scripts need Windows, Python with Pillow, an installed copy of PrestoIDE, and the PrestoIDE repository checked out next to this one.
 
 ```sh
-npm run build
+python scripts/screenshots/shoot.py --lang en
+python scripts/screenshots/shoot.py --lang ja
 ```
 
-You can preview the production build with `npm run preview`.
+Original PNGs are written to `screenshots/`. The WebP files and social images under `static/` are generated from them, so don't edit those by hand. To regenerate them without taking new screenshots, run `python scripts/screenshots/optimize.py`.
+
+## License
+
+[MIT License](LICENSE)
