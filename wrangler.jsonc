@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "prestoide-landing",
+	"name": "prestoidelanding",
 	"compatibility_date": "2026-12-01",
 	"routes": [{ "pattern": "prestoide.wheatbread.dev", "custom_domain": true }],
 	"assets": {
