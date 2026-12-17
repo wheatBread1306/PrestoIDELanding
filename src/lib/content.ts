@@ -27,13 +27,13 @@ export interface Feature {
 }
 
 const en = {
-	title: 'PrestoIDE — a small, fast C/C++ IDE for Windows',
+	title: 'PrestoIDE: a small, fast C/C++ IDE for Windows',
 	description:
 		'A small, fast Windows IDE built directly on Win32. C/C++ works out of the box, and plugins add other languages.',
 	nav: { features: 'Features', install: 'Install', download: 'Download' },
 	hero: {
-		title: 'A C/C++ IDE that starts before you wait for it.',
-		body: 'PrestoIDE is built directly on Win32. No JVM and no browser engine in the core editor. C/C++ works out of the box, and plugins add other languages.',
+		title: 'A small, fast IDE for C/C++',
+		body: 'A Windows IDE built directly on Win32. The core editor uses no JVM or browser engine. C/C++ builds without any setup, and other languages come as plugins.',
 		download: 'Download for Windows',
 		source: 'View source',
 		note: 'Windows 10 / 11 · MIT License · MSVC required',
@@ -47,8 +47,8 @@ const en = {
 	features: [
 		{
 			id: 'editing',
-			title: 'C++ that understands your code',
-			body: 'clangd and Scintilla, ready without setup.',
+			title: 'C++ editing',
+			body: 'The editor is Scintilla and the analysis is clangd. Both are included.',
 			points: [
 				'Completion, go to definition, references and rename',
 				'clang-tidy diagnostics and quick fixes with Alt+Enter',
@@ -61,8 +61,8 @@ const en = {
 		},
 		{
 			id: 'debug',
-			title: 'See what the compiler did',
-			body: 'Release assembly sits next to your source, with matching lines in matching colors.',
+			title: 'Assembly and debugger',
+			body: 'Open the Release assembly next to your source. Matching lines share a color.',
 			points: [
 				'Alt+2 opens Release assembly side by side',
 				'Breakpoints, stepping, variables and registers with CodeLLDB',
@@ -75,12 +75,12 @@ const en = {
 		},
 		{
 			id: 'agents',
-			title: 'Run agent tasks side by side',
-			body: 'Each task gets its own git worktree and terminal, so parallel work does not collide.',
+			title: 'Agent workspace',
+			body: 'Each task has its own git worktree and terminal, so you can run several at once.',
 			points: [
-				'Badges show which task is waiting for input',
+				'A badge marks tasks waiting for input',
 				'Review the diff, then merge with --no-ff',
-				'Built-in MCP server shares selection and diagnostics'
+				'Built-in MCP server for selection and diagnostics'
 			],
 			shots: [
 				{ file: 'agents-diff', label: 'Diff review', alt: 'Diff of one agent task' },
@@ -89,8 +89,8 @@ const en = {
 		},
 		{
 			id: 'workspace',
-			title: 'One window for the whole project',
-			body: 'CMake targets and plugin targets appear in the same list.',
+			title: 'Other languages',
+			body: 'Run CMake targets and plugin targets from the same list.',
 			points: [
 				'JavaScript / TypeScript and Python plugins included',
 				'Split editors, built-in terminal and Git history',
@@ -104,17 +104,17 @@ const en = {
 		}
 	] satisfies Feature[],
 	cli: {
-		title: 'Also from the command line',
-		body: 'probe is a small companion for quick checks and AI agents.',
+		title: 'probe, the command line tool',
+		body: 'Use it for quick checks, or let an AI agent call it.',
 		lines: [
-			['probe errors <folder>', 'errors and warnings, concisely'],
+			['probe errors <folder>', 'print only errors and warnings'],
 			['probe build  <folder> [target]', 'build the project or a target'],
 			['probe run    <folder> <target>', 'run a target'],
 			['probe asm    <folder> <source>', 'correlated Release assembly']
 		]
 	},
 	keys: {
-		title: 'Keyboard first',
+		title: 'Shortcuts',
 		items: [
 			['Ctrl+F9', 'Build'],
 			['Shift+F10', 'Run'],
@@ -131,7 +131,7 @@ const en = {
 		steps: [
 			'Install Visual Studio Build Tools (MSVC).',
 			'Download PrestoIDE-Setup-<version>.exe from GitHub Releases.',
-			'Run it. No administrator rights needed, and PATH is left untouched.'
+			"Run it. It needs no administrator rights and doesn't change PATH."
 		],
 		bundled: 'CMake, Ninja, clangd and CodeLLDB are included.',
 		warning: 'The installer is not code signed, so Windows SmartScreen may show a warning.'
@@ -145,13 +145,13 @@ const en = {
 export type Content = typeof en;
 
 const ja: Content = {
-	title: 'PrestoIDE — 軽くて速い Windows 用の C/C++ IDE',
+	title: 'PrestoIDE｜軽くて速い Windows 用の C/C++ IDE',
 	description:
-		'Win32 を直接叩いて作った、軽くて速い Windows 用の IDE。C/C++ は設定なしで動き、ほかの言語はプラグインで足せます。',
+		'Win32 を直接叩いて作った、軽くて速い Windows 用の IDE。C/C++ は設定なしで動き、ほかの言語はプラグインで追加できます。',
 	nav: { features: '機能', install: 'インストール', download: 'ダウンロード' },
 	hero: {
-		title: '待つ前に起動する、C/C++ の IDE。',
-		body: 'PrestoIDE は Win32 を直接叩いて作った IDE です。本体は JVM もブラウザエンジンも使いません。C/C++ は設定なしで動き、ほかの言語はプラグインで足せます。',
+		title: '軽くて速い C/C++ の IDE',
+		body: 'Win32 を直接叩いて作った Windows 用の IDE です。本体は JVM もブラウザエンジンも使っていません。C/C++ は設定なしでビルドでき、ほかの言語はプラグインで追加できます。',
 		download: 'Windows 版をダウンロード',
 		source: 'ソースを見る',
 		note: 'Windows 10 / 11 · MIT License · MSVC が必要',
@@ -165,8 +165,8 @@ const ja: Content = {
 	features: [
 		{
 			id: 'editing',
-			title: 'コードを理解する C++ 編集',
-			body: 'clangd と Scintilla が、設定なしで使えます。',
+			title: 'C++ の編集',
+			body: 'エディタは Scintilla、解析は clangd です。どちらも最初から入っています。',
 			points: [
 				'補完、定義へ移動、参照の検索、名前の変更',
 				'clang-tidy の診断と、Alt+Enter の修正候補',
@@ -179,8 +179,8 @@ const ja: Content = {
 		},
 		{
 			id: 'debug',
-			title: 'コンパイラの出力が見える',
-			body: 'Release のアセンブリをソースの横に並べ、対応する行を同じ色で示します。',
+			title: 'アセンブリとデバッガ',
+			body: 'Release ビルドのアセンブリをソースの横に出せます。対応する行は同じ色になります。',
 			points: [
 				'Alt+2 で Release のアセンブリを横に表示',
 				'CodeLLDB でブレークポイント、ステップ実行、変数、レジスタ',
@@ -193,12 +193,12 @@ const ja: Content = {
 		},
 		{
 			id: 'agents',
-			title: 'エージェントの作業を並べて進める',
-			body: 'タスクごとに git worktree とターミナルを持つので、並行作業がぶつかりません。',
+			title: 'エージェント作業場',
+			body: 'タスクごとに git worktree とターミナルを分けて、並行して動かせます。',
 			points: [
-				'入力待ちのタスクはバッジで分かる',
+				'入力待ちのタスクにはバッジが付く',
 				'差分を確認してから --no-ff で取り込む',
-				'内蔵の MCP サーバーが選択範囲や診断を渡す'
+				'内蔵の MCP サーバーから、選択範囲や診断を渡せる'
 			],
 			shots: [
 				{ file: 'agents-diff', label: '差分の確認', alt: 'エージェントのタスクの差分' },
@@ -207,8 +207,8 @@ const ja: Content = {
 		},
 		{
 			id: 'workspace',
-			title: 'プロジェクト全体を 1 つの窓で',
-			body: 'CMake のターゲットと、プラグインのターゲットが同じ一覧に並びます。',
+			title: 'ほかの言語',
+			body: 'CMake のターゲットも、プラグインが見つけたターゲットも、同じ一覧から実行します。',
 			points: [
 				'JavaScript / TypeScript と Python のプラグインを同梱',
 				'画面分割、内蔵ターミナル、Git の履歴',
@@ -222,8 +222,8 @@ const ja: Content = {
 		}
 	],
 	cli: {
-		title: 'コマンドラインからも',
-		body: 'probe は、手早い確認や AI エージェント向けの小さなコマンドです。',
+		title: 'コマンドライン版 probe',
+		body: 'ちょっと確認したいときや、AI エージェントに使わせるときのコマンドです。',
 		lines: [
 			['probe errors <folder>', 'エラーと警告だけを簡潔に表示'],
 			['probe build  <folder> [target]', 'プロジェクトやターゲットをビルド'],
@@ -232,7 +232,7 @@ const ja: Content = {
 		]
 	},
 	keys: {
-		title: 'キーボードで操作できる',
+		title: 'ショートカット',
 		items: [
 			['Ctrl+F9', 'ビルド'],
 			['Shift+F10', '実行'],
