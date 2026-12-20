@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import icon from './assets/favicon.svg';
 	import { content, unbroken, type Lang } from './content';
 	import FeatureSection from './FeatureSection.svelte';
+	import SiteFooter from './SiteFooter.svelte';
+	import SiteHeader from './SiteHeader.svelte';
 	import Screenshot from './Screenshot.svelte';
 
 	const repo = 'https://github.com/wheatBread1306/PrestoIDE';
@@ -36,22 +36,7 @@
 
 <a class="skip" href="#main">{t.skip}</a>
 
-<header>
-	<div class="wrap bar">
-		<a class="brand" href="#main"><img src={icon} alt="" width="28" height="28" />PrestoIDE</a>
-		<nav aria-label={t.navLabel}>
-			<a class="wide" href="#editing">{t.nav.features}</a>
-			<a class="wide" href="#install">{t.nav.install}</a>
-			<a class="wide" href={repo} rel="external">GitHub</a>
-			{#if lang === 'en'}
-				<a href={resolve('ja/')} lang="ja" hreflang="ja" data-sveltekit-reload>日本語</a>
-			{:else}
-				<a href={resolve('/')} lang="en" hreflang="en" data-sveltekit-reload>English</a>
-			{/if}
-			<a class="button small" href={release} rel="external">{t.nav.download}</a>
-		</nav>
-	</div>
-</header>
+<SiteHeader {lang} current="landing" />
 
 <main id="main" tabindex="-1">
 	<div class="wrap hero">
@@ -127,24 +112,9 @@
 	</section>
 </main>
 
-<footer>
-	<div class="wrap bar">
-		<span>© 2026 wheatBread1306</span>
-		<nav>
-			<a href="https://wheatbread.dev/" rel="external">wheatbread.dev</a>
-			<a href={repo} rel="external">GitHub</a>
-			<a href={`${repo}/blob/main/LICENSE`} rel="external">MIT License</a>
-		</nav>
-	</div>
-</footer>
+<SiteFooter />
 
 <style>
-	.wrap {
-		max-width: 1180px;
-		margin-inline: auto;
-		padding-inline: 1.25rem;
-	}
-
 	.skip {
 		position: absolute;
 		left: 1rem;
@@ -162,50 +132,6 @@
 
 	main:focus {
 		outline: none;
-	}
-
-	header {
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		background: var(--bg);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.bar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		min-height: 3.5rem;
-	}
-
-	nav {
-		display: flex;
-		align-items: center;
-		gap: 1.25rem;
-	}
-
-	nav a:not(.button):hover {
-		text-decoration: underline;
-	}
-
-	nav a,
-	.brand {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-	}
-
-	nav a:not(.button),
-	.brand {
-		color: var(--text);
-		text-decoration: none;
-	}
-
-	.brand {
-		gap: 0.5rem;
-		font-weight: 700;
 	}
 
 	.hero {
@@ -241,40 +167,6 @@
 		color: var(--muted);
 		font-size: 0.875rem;
 		margin-bottom: 3rem;
-	}
-
-	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 48px;
-		padding: 0.5rem 1.5rem;
-		border-radius: 6px;
-		background: var(--blue);
-		color: #fff;
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.button:hover {
-		background: var(--blue-hover);
-	}
-
-	.button.ghost:hover {
-		background: var(--panel);
-	}
-
-	.button.ghost {
-		background: none;
-		border: 1px solid var(--line-strong);
-		color: var(--text);
-	}
-
-	.button.small {
-		min-height: 44px;
-		padding: 0.35rem 1rem;
-		font-size: 0.9rem;
 	}
 
 	/* 本体のステータスバーにならった帯 */
@@ -384,33 +276,13 @@
 		margin-top: 1rem;
 	}
 
-	footer {
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 0.9rem;
-		padding-block: 1rem;
-	}
-
-	footer .bar,
-	footer nav {
-		flex-wrap: wrap;
-	}
-
 	@media (max-width: 860px) {
-		nav a.wide {
-			display: none;
-		}
-
 		.two {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
 	@media (max-width: 560px) {
-		nav {
-			gap: 0.75rem;
-		}
-
 		.specs dl {
 			flex-direction: column;
 		}

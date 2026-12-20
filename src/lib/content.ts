@@ -33,7 +33,7 @@ const en = {
 	title: 'PrestoIDE: a small, fast C/C++ IDE for Windows',
 	description:
 		'A small, fast Windows IDE built directly on Win32. C/C++ works out of the box, and plugins add other languages.',
-	nav: { features: 'Features', install: 'Install', download: 'Download' },
+	nav: { features: 'Features', install: 'Install', docs: 'Docs', download: 'Download' },
 	hero: {
 		title: 'A small, fast IDE for C/C++',
 		body: 'A Windows IDE built directly on Win32. The core editor uses no JVM or browser engine. C/C++ builds without any setup, and other languages come as plugins.',
@@ -151,7 +151,12 @@ const ja: Content = {
 	title: 'PrestoIDE｜軽くて速い Windows 用の C/C++ IDE',
 	description:
 		'Win32 を直接叩いて作った、軽くて速い Windows 用の IDE。C/C++ は設定なしで動き、ほかの言語はプラグインで追加できます。',
-	nav: { features: '機能', install: 'インストール', download: 'ダウンロード' },
+	nav: {
+		features: '機能',
+		install: 'インストール',
+		docs: 'ドキュメント',
+		download: 'ダウンロード'
+	},
 	hero: {
 		title: '軽くて<wbr>速い C/C++&nbsp;の IDE',
 		body: 'Win32&nbsp;を<wbr>直接叩いて<wbr>作った Windows&nbsp;用の IDE&nbsp;です。<wbr>本体は JVM&nbsp;も<wbr>ブラウザエンジンも<wbr>使っていません。<wbr>C/C++&nbsp;は<wbr>設定なしで<wbr>ビルドでき、<wbr>ほかの<wbr>言語は<wbr>プラグインで<wbr>追加できます。',
