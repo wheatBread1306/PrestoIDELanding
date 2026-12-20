@@ -2,4 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url><loc>https://prestoide.wheatbread.dev/</loc></url>
 	<url><loc>https://prestoide.wheatbread.dev/ja/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/guides/wasm-and-node/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/csharp/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/dsp-scope/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/python/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/shaders/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/vtune/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/bundled/web/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/declarative/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/native/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/plugin-json/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/targets/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/webview2/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/docs/plugins/protocol/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/guides/wasm-and-node/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/csharp/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/dsp-scope/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/python/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/shaders/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/vtune/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/bundled/web/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/declarative/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/native/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/plugin-json/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/targets/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/webview2/</loc></url>
+	<url><loc>https://prestoide.wheatbread.dev/ja/docs/plugins/protocol/</loc></url>
 </urlset>
