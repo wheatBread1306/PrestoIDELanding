@@ -107,6 +107,13 @@ export function render(body: string): { html: string; headings: Heading[] } {
 				const id = n === 0 ? base : `${base}-${n}`;
 				if (token.depth === 2) headings.push({ id, text: text.replace(/<[^>]*>/g, '') });
 				return `<h${token.depth} id="${id}">${text}</h${token.depth}>\n`;
+			},
+			link(this, token: Tokens.Link) {
+				const text = this.parser.parseInline(token.tokens);
+				const title = token.title ? ` title="${token.title.replace(/"/g, '&quot;')}"` : '';
+				const external = /^https?:\/\//.test(token.href);
+				const attrs = external ? ' target="_blank" rel="external noopener"' : '';
+				return `<a href="${token.href}"${title}${attrs}>${text}</a>`;
 			}
 		}
 	});

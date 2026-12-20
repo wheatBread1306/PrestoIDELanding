@@ -64,7 +64,7 @@
 			>
 				{t.nav.docs}
 			</a>
-			<a class="wide" href={repo} rel="external">GitHub</a>
+			<a class="wide" href={repo} target="_blank" rel="external noopener">GitHub</a>
 			<a
 				href={switchHref}
 				lang={lang === 'en' ? 'ja' : 'en'}
@@ -73,7 +73,9 @@
 			>
 				{lang === 'en' ? '日本語' : 'English'}
 			</a>
-			<a class="button small" href="{repo}/releases/latest" rel="external">{t.nav.download}</a>
+			<a class="button small" href="{repo}/releases/latest" target="_blank" rel="external noopener">
+				{t.nav.download}
+			</a>
 		</nav>
 	</div>
 </header>

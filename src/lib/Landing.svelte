@@ -45,8 +45,10 @@
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- content.ts の固定の文言 -->
 		<p class="lead phrase">{@html unbroken(t.hero.body)}</p>
 		<div class="actions">
-			<a class="button" href={release} rel="external">{t.hero.download}</a>
-			<a class="button ghost" href={repo} rel="external">{t.hero.source}</a>
+			<a class="button" href={release} target="_blank" rel="external noopener">{t.hero.download}</a>
+			<a class="button ghost" href={repo} target="_blank" rel="external noopener">
+				{t.hero.source}
+			</a>
 		</div>
 		<p class="note">{t.hero.note}</p>
 		<Screenshot {lang} file="hero" alt={t.hero.alt} zoom={t.zoom} eager />
@@ -108,7 +110,7 @@
 		</ol>
 		<p class="muted">{t.install.bundled}</p>
 		<p class="muted">{t.install.warning}</p>
-		<a class="button" href={release} rel="external">{t.hero.download}</a>
+		<a class="button" href={release} target="_blank" rel="external noopener">{t.hero.download}</a>
 	</section>
 </main>
 

@@ -6,9 +6,9 @@
 	<div class="wrap bar">
 		<span>© 2026 wheatBread1306</span>
 		<nav>
-			<a href="https://wheatbread.dev/" rel="external">wheatbread.dev</a>
-			<a href={repo} rel="external">GitHub</a>
-			<a href={`${repo}/blob/main/LICENSE`} rel="external">MIT License</a>
+			<a href="https://wheatbread.dev/" target="_blank" rel="external noopener">wheatbread.dev</a>
+			<a href={repo} target="_blank" rel="external noopener">GitHub</a>
+			<a href={`${repo}/blob/main/LICENSE`} target="_blank" rel="external noopener">MIT License</a>
 		</nav>
 	</div>
 </footer>
